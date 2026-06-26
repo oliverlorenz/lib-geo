@@ -1,0 +1,124 @@
+import { mock } from 'jest-mock-extended';
+import type { MockProxy } from 'jest-mock-extended';
+import type { AxiosInstance } from 'axios';
+import { ElevationService } from './elevation.service';
+import type { Coordinates } from '../shared/index';
+
+const berlin: Coordinates = { latitude: 52.52, longitude: 13.405 };
+
+const rawResult = (elevation: number) => ({
+  elevation,
+  location: { lat: 52.52, lng: 13.405 },
+});
+
+describe('ElevationService', () => {
+  let service: ElevationService;
+  let mockAxios: MockProxy<AxiosInstance>;
+
+  beforeEach(() => {
+    mockAxios = mock<AxiosInstance>();
+    service = new ElevationService(mockAxios, 'test-api-key');
+  });
+
+  describe('getElevation', () => {
+    it('returns elevation in meters for a valid coordinate', async () => {
+      mockAxios.get.mockResolvedValue({ data: { status: 'OK', results: [rawResult(55)] } });
+
+      const result = await service.getElevation(berlin);
+
+      expect(result).toBe(55);
+    });
+
+    it('returns undefined when API returns no results', async () => {
+      mockAxios.get.mockResolvedValue({ data: { status: 'ZERO_RESULTS', results: [] } });
+
+      const result = await service.getElevation(berlin);
+
+      expect(result).toBeUndefined();
+    });
+
+    it('sends lat,lng and api key as query params', async () => {
+      mockAxios.get.mockResolvedValue({ data: { status: 'OK', results: [rawResult(55)] } });
+
+      await service.getElevation(berlin);
+
+      expect(mockAxios.get).toHaveBeenCalledWith('/maps/api/elevation/json', {
+        params: { locations: '52.52,13.405', key: 'test-api-key' },
+      });
+    });
+  });
+
+  describe('getElevationOrFail', () => {
+    it('returns elevation when API responds', async () => {
+      mockAxios.get.mockResolvedValue({ data: { status: 'OK', results: [rawResult(55)] } });
+
+      const result = await service.getElevationOrFail(berlin);
+
+      expect(result).toBe(55);
+    });
+
+    it('throws when API returns no results', async () => {
+      mockAxios.get.mockResolvedValue({ data: { status: 'ZERO_RESULTS', results: [] } });
+
+      await expect(service.getElevationOrFail(berlin)).rejects.toThrow('Failed to get elevation');
+    });
+  });
+
+  describe('getElevationProfile', () => {
+    it('returns ElevationProfile with stats for a path', async () => {
+      mockAxios.get.mockResolvedValue({
+        data: {
+          status: 'OK',
+          results: [rawResult(100), rawResult(250), rawResult(180)],
+        },
+      });
+
+      const result = await service.getElevationProfile([berlin, berlin, berlin]);
+
+      expect(result?.points).toHaveLength(3);
+      expect(result?.stats.gainMeters).toBe(150);
+      expect(result?.stats.lossMeters).toBe(70);
+    });
+
+    it('returns undefined when API returns no results', async () => {
+      mockAxios.get.mockResolvedValue({ data: { status: 'ZERO_RESULTS', results: [] } });
+
+      const result = await service.getElevationProfile([berlin]);
+
+      expect(result).toBeUndefined();
+    });
+
+    it('sends pipe-separated locations', async () => {
+      mockAxios.get.mockResolvedValue({ data: { status: 'OK', results: [rawResult(100)] } });
+
+      await service.getElevationProfile([
+        { latitude: 52.52, longitude: 13.405 },
+        { latitude: 53.55, longitude: 9.99 },
+      ]);
+
+      expect(mockAxios.get).toHaveBeenCalledWith('/maps/api/elevation/json', {
+        params: { locations: '52.52,13.405|53.55,9.99', key: 'test-api-key' },
+      });
+    });
+  });
+
+  describe('getElevationProfileOrFail', () => {
+    it('returns profile when API responds', async () => {
+      mockAxios.get.mockResolvedValue({
+        data: { status: 'OK', results: [rawResult(100), rawResult(200)] },
+      });
+
+      const result = await service.getElevationProfileOrFail([berlin, berlin]);
+
+      expect(result.points).toHaveLength(2);
+    });
+
+    it('throws when API returns no results', async () => {
+      mockAxios.get.mockResolvedValue({ data: { status: 'ZERO_RESULTS', results: [] } });
+
+      await expect(service.getElevationProfileOrFail([berlin])).rejects.toThrow(
+        'Failed to get elevation profile',
+      );
+    });
+  });
+});
