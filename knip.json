@@ -4,6 +4,7 @@
     "conventional-changelog-conventionalcommits",
     "eslint-config-prettier"
   ],
+  "ignore": ["src/**/*.mocks.ts"],
   "rules": {
     "enumMembers": "off"
   }

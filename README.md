@@ -49,6 +49,7 @@ Store it in an environment variable, never commit it to source control.
 ### Billing
 
 All four APIs require a billing account. Google provides a **$200/month free credit** that covers:
+
 - ~40,000 geocoding requests
 - ~40,000 elevation requests
 - ~40,000 distance matrix elements
