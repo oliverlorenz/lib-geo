@@ -277,6 +277,41 @@ describe('GeoCalculator', () => {
   });
 
   describe('decimalToUtm and utmToDecimal', () => {
+    it('places western Norway (Bergen) in the exception zone 32V', () => {
+      const utm = GeoCalculator.decimalToUtm({ latitude: 60.39, longitude: 5.32 });
+      expect(utm.zone).toBe(32);
+      expect(utm.band).toBe('V');
+    });
+
+    it('round-trips Bergen through the exception zone 32V', () => {
+      const bergen = { latitude: 60.39, longitude: 5.32 };
+      const back = GeoCalculator.utmToDecimal(GeoCalculator.decimalToUtm(bergen));
+      expect(back.latitude).toBeCloseTo(bergen.latitude, 4);
+      expect(back.longitude).toBeCloseTo(bergen.longitude, 4);
+    });
+
+    it.each([
+      [4, 31],
+      [10, 33],
+      [15.65, 33],
+      [25, 35],
+      [40, 37],
+    ])('places Svalbard longitude %d in zone %d', (longitude, zone) => {
+      const utm = GeoCalculator.decimalToUtm({ latitude: 78.22, longitude });
+      expect(utm.zone).toBe(zone);
+      expect(utm.band).toBe('X');
+    });
+
+    it('places longitude 180 in zone 60', () => {
+      const utm = GeoCalculator.decimalToUtm({ latitude: 0, longitude: 180 });
+      expect(utm.zone).toBe(60);
+    });
+
+    it('keeps the regular zone outside the Norway exception', () => {
+      const utm = GeoCalculator.decimalToUtm({ latitude: 55.5, longitude: 5.32 });
+      expect(utm.zone).toBe(31);
+    });
+
     it('places Berlin in zone 33U', () => {
       const utm = GeoCalculator.decimalToUtm(berlin);
       expect(utm.zone).toBe(33);
