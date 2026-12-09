@@ -63,6 +63,18 @@ See [Google Maps Platform pricing](https://mapsplatform.google.com/pricing/) for
 npm install @oliverlorenz/lib-geo
 ```
 
+The package is ESM-only and requires Node.js ≥ 22:
+
+```ts
+import { RoutesService, GeoCalculator } from '@oliverlorenz/lib-geo';
+```
+
+## Migrating from 1.x to 2.x
+
+- **ESM-only:** use `import { … } from '@oliverlorenz/lib-geo'`. `require()` only works on Node.js ≥ 22.12 (`require(esm)`); on older versions switch to ESM or use `await import('@oliverlorenz/lib-geo')`.
+- **`GeoCalculator.computeSunTimes()`** returns `SunTimes | undefined`: `undefined` during polar night or midnight sun. Use `computeSunTimesOrFail()` to keep a non-optional result (it throws in those cases).
+- **API errors throw** (since 1.0.1): Geocoding, Elevation and Distance Matrix throw on statuses like `REQUEST_DENIED` or `OVER_QUERY_LIMIT` instead of returning `undefined`. See [Error handling](#error-handling).
+
 ## Usage
 
 ### Routes — distances and travel times
