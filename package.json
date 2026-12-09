@@ -49,7 +49,7 @@
     "travel-time"
   ],
   "author": "Oliver Lorenz",
-  "license": "ISC",
+  "license": "MIT",
   "bugs": {
     "url": "https://github.com/oliverlorenz/lib-geo/issues"
   },
