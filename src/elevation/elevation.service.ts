@@ -1,11 +1,13 @@
 import axios from 'axios';
 import type { AxiosInstance } from 'axios';
 import type { Coordinates } from '../shared/index';
+import { GoogleApiStatus } from '../shared/index';
 import { ElevationMapper } from './elevation.mapper';
 import type { ElevationProfile } from './elevation.types';
 
 type RawElevationApiResponse = {
   status: string;
+  error_message?: string;
   results: Array<{ elevation: number; location: { lat: number; lng: number } }>;
 };
 
@@ -29,6 +31,7 @@ export class ElevationService {
         },
       },
     );
+    GoogleApiStatus.assertSuccessful('Elevation', response.data);
     const [point] = ElevationMapper.fromApiResponse(response.data) ?? [];
     return point?.elevationMeters;
   }
@@ -49,6 +52,7 @@ export class ElevationService {
       '/maps/api/elevation/json',
       { params: { locations, key: this.apiKey } },
     );
+    GoogleApiStatus.assertSuccessful('Elevation', response.data);
     const points = ElevationMapper.fromApiResponse(response.data);
     if (points === undefined) {
       return undefined;

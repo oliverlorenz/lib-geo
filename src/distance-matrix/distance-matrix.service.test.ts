@@ -106,4 +106,20 @@ describe('DistanceMatrixService', () => {
       );
     });
   });
+
+  describe('API error status', () => {
+    it('computeMatrix throws with status and error message when API denies the request', async () => {
+      mockAxios.get.mockResolvedValue({
+        data: {
+          status: 'REQUEST_DENIED',
+          error_message: 'The provided API key is invalid.',
+          rows: [],
+        },
+      });
+
+      await expect(service.computeMatrix(origins, destinations, 'DRIVE')).rejects.toThrow(
+        'Google Distance Matrix API returned status REQUEST_DENIED: The provided API key is invalid.',
+      );
+    });
+  });
 });
