@@ -1,12 +1,12 @@
 # CLAUDE.md
 
-TypeScript library template. Published as `@oliverlorenz/<REPO_NAME>` to the GitHub npm registry.
+TypeScript library for geo utilities (Google Maps routing, geocoding, distance matrix, elevation, places; OpenRouteService isochrones; pure-math `GeoCalculator`). Published as `@oliverlorenz/lib-geo` to the GitHub npm registry. Generated from the template `oliverlorenz/.lib-typescript`.
 
 ## Commands
 
 ```bash
-npm test              # build + jest with coverage (also runs on pre-commit)
-npm run test:watch    # jest watch mode with HTML coverage
+npm test              # build + vitest with coverage (also runs on pre-push)
+npm run test:watch    # vitest watch mode with HTML coverage
 npm run build         # tsc compile → dist/
 npm run lint:eslint   # ESLint (also runs on pre-push)
 npm run lint:prettier # Prettier format check (also runs on pre-push)
@@ -17,18 +17,21 @@ npm run lint:readme   # check README.md has required sections (Installation, Usa
 npm run lint:links    # check all links in README.md are reachable (local only, not in CI)
 npm run lint:publint  # publint — package.json exports/main/types correctly configured
 npm run lint:attw     # are-the-types-wrong — TypeScript types correctly exported (needs dist/)
+npm run lint:audit    # audit-ci — fail on high-severity vulnerabilities in runtime dependencies
 npm run check:all     # run all git hooks locally
 ```
 
-Git hooks: pre-commit runs `test`; pre-push runs `lint:eslint && lint:prettier && test`.
+Git hooks: pre-commit runs `lint:eslint && lint:prettier` (fast); pre-push runs `lint:eslint && lint:prettier && test` (full build + coverage).
 
-**Before every commit:** run `npm run lint:eslint && npm run lint:prettier` and fix all issues first. The pre-push hook will catch failures anyway, but fixing them before commit avoids a broken commit history.
+The pre-commit hook already enforces eslint and prettier, so a broken commit history is caught before it happens. The full test suite with coverage only runs on push — don't wait for it to catch a lint issue.
 
 ## Release & versioning
 
 Releases are fully automated via `semantic-release`. No manual steps required after merging.
 
-**The PR title is the release signal.** Because all PRs are squash-merged, the PR title becomes the commit message on `main`. `semantic-release` reads these commits to determine the version bump, generate `CHANGELOG.md`, create the GitHub Release, and publish to GitHub Packages.
+**The PR title is the release signal.** Because all PRs are squash-merged, the PR title becomes the commit message on `main`. `semantic-release` reads these commits to determine the version bump, create the GitHub Release (with release notes), and publish to GitHub Packages. It never commits back to `main`.
+
+Release runs after every successful CI run on `main`, daily at 05:00 UTC (to pick up auto-merged Dependabot updates, whose merges do not trigger workflows), and on manual dispatch.
 
 | PR title prefix | Version bump | In release notes |
 | --- | --- | --- |
@@ -47,9 +50,14 @@ Releases are fully automated via `semantic-release`. No manual steps required af
 
 **Do not:**
 
-- Create `chore(release): …` commits manually — those are written back by `semantic-release`
-- Bump the version in `package.json` manually — `semantic-release` owns the version
-- Edit `CHANGELOG.md` manually — it is auto-generated
+- Change the `version` in `package.json` — it stays `0.0.0-semantically-released`; `semantic-release` sets the real version only in the published package
+- Create a `CHANGELOG.md` — release notes live in GitHub Releases
+
+## Dependency updates
+
+Dependabot opens grouped PRs weekly, waiting 5 days (`cooldown`) before adopting a new version. Runtime dependencies get `fix(deps): …` (→ patch release), dev dependencies `chore(deps): …`, GitHub Actions `ci(deps): …` (no release). The `auto-merge` job in `ci.yml` runs only after `CI result` succeeded (path-filtered jobs that were skipped still count as passed) and merges patch and minor updates, plus majors of dev dependencies, pinned to the tested head commit. This does not depend on a ruleset. Majors of runtime dependencies, release tooling (`semantic-release`, `conventional-changelog-*`) and GitHub Actions, as well as unknown update types, need a manual review. When adding a dev dependency that only runs at release time or is also a peer dependency, exclude it in the `auto-merge` job.
+
+Required checks on `main` (ruleset, created once per repo by `scripts/setup-ruleset.sh`): `CI result` (aggregates all CI jobs, path-filtered jobs count as passed when skipped) and `Validate PR title`. Actions are pinned to commit SHAs; Dependabot keeps them up to date.
 
 ## Domain structure
 
@@ -153,7 +161,7 @@ export class GroupMapper {
 Shared fixtures and mock instances for tests, colocated with the domain:
 
 ```ts
-import { mock } from 'jest-mock-extended';
+import { mock } from 'vitest-mock-extended';
 import type { GroupService } from './group.service';
 import type { Group } from './group.types';
 
@@ -186,7 +194,7 @@ Strict mode is fully enabled. The ESLint config enforces:
 ## Testing
 
 - Test files colocated with source: `group.service.test.ts` next to `group.service.ts`
-- Use `jest-mock-extended` (`mock<T>()`) to mock dependencies
+- Use `vitest-mock-extended` (`mock<T>()`) to mock dependencies
 - Coverage threshold: 80% branches, functions, lines, statements
 - Tests must be deterministic and stateless — no reliance on external systems
 - Follow Arrange-Act-Assert (AAA) pattern; each test covers exactly one behavior
@@ -210,7 +218,16 @@ No direct commits to `main`. Every change goes through a feature branch and a PR
 **At the start of every session:**
 Run `git branch` and `git status` to confirm you are on `main` and the working tree is clean before starting new work.
 
+## Project specifics
+
+Deliberate deviations from the template:
+
+- `tsconfig.json` additionally enables `noUncheckedIndexedAccess` (stricter than the template).
+- `GeoCalculator` (`src/math/`) is a class with only static methods: it is pure math, needs no dependencies and therefore no `createInstance`.
+- Google web services (Geocoding, Elevation, Distance Matrix) report errors with HTTP 200 and a `status` field. Services call `GoogleApiStatus.assertSuccessful()` (`src/shared/`) before mapping: `OK`/`ZERO_RESULTS` pass, any other status throws. Base methods therefore return `undefined` only for "nothing found", never for API errors.
+
 ## Requirements
 
 - Node >= 22.0.0
 - Publish target: `https://npm.pkg.github.com`
+- ESM only — the package has no CommonJS build; consumers must `import`, not `require`
