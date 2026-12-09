@@ -1,10 +1,6 @@
 {
-  "high": true,
-  "allowlist": [
-    // undici in npm's own node-gyp — not our dependency, can't be fixed without forcing npm internals
-    "GHSA-p88m-4jfj-68fv",
-    "GHSA-vxpw-j846-p89q",
-    "GHSA-35p6-xmwp-9g52",
-    "GHSA-g8m3-5g58-fq7m"
-  ]
+  // Fail on high severity and above.
+  // Only runtime dependencies block CI; dev tooling is not shipped.
+  "skip-dev": true,
+  "high": true
 }
