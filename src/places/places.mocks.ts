@@ -1,6 +1,6 @@
 import { mock } from 'vitest-mock-extended';
-import type { PlacesService } from './places.service';
-import type { PlaceResult } from './places.types';
+import type { PlacesService } from './places.service.js';
+import type { PlaceResult } from './places.types.js';
 
 export const mockPlacesService = mock<PlacesService>();
 

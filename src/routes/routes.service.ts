@@ -1,7 +1,7 @@
 import axios from 'axios';
 import type { AxiosInstance } from 'axios';
-import { RoutesMapper } from './routes.mapper';
-import type { Coordinates, Location, RouteResult, TravelMode } from './routes.types';
+import { RoutesMapper } from './routes.mapper.js';
+import type { Coordinates, Location, RouteResult, TravelMode } from './routes.types.js';
 
 const EARTH_RADIUS_METERS = 6371000;
 

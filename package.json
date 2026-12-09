@@ -1,7 +1,7 @@
 {
   "name": "@oliverlorenz/lib-geo",
   "version": "0.0.0-semantically-released",
-  "main": "dist/index.js",
+  "type": "module",
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
@@ -20,7 +20,7 @@
     "git-hook:pre-commit": "npm run lint:eslint && npm run lint:prettier",
     "git-hook:pre-push": "npm run lint:eslint && npm run lint:prettier && npm test",
     "lint": "npm run lint:eslint && npm run lint:prettier && npm run lint:types && npm run lint:knip && npm run lint:md && npm run lint:readme && npm run lint:publint",
-    "lint:attw": "attw --pack .",
+    "lint:attw": "attw --pack . --profile esm-only",
     "lint:audit": "audit-ci --config audit-ci.jsonc",
     "lint:eslint": "eslint \"src/**/*.ts\"",
     "lint:knip": "knip",
@@ -29,7 +29,7 @@
     "lint:prettier": "prettier \"src/**/*.ts\" --cache --check",
     "lint:publint": "publint",
     "lint:readme": "node scripts/lint-readme.mjs",
-    "lint:types": "tsc --noEmit --skipLibCheck && tsc-strict",
+    "lint:types": "tsc --noEmit --skipLibCheck -p tsconfig.test.json && tsc-strict",
     "prepare": "husky",
     "test": "npm run build && npm run test:coverage",
     "test:coverage": "vitest run --coverage",

@@ -1,6 +1,6 @@
 import { mock } from 'vitest-mock-extended';
-import type { GeocodingService } from './geocoding.service';
-import type { Coordinates, GeocodingResult } from './geocoding.types';
+import type { GeocodingService } from './geocoding.service.js';
+import type { Coordinates, GeocodingResult } from './geocoding.types.js';
 
 export const mockGeocodingService = mock<GeocodingService>();
 

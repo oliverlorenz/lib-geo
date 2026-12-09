@@ -1,9 +1,9 @@
 import axios from 'axios';
 import type { AxiosInstance } from 'axios';
-import type { Location, TravelMode } from '../routes/index';
-import { GoogleApiStatus } from '../shared/index';
-import { DistanceMatrixMapper } from './distance-matrix.mapper';
-import type { DistanceMatrixResult } from './distance-matrix.types';
+import type { Location, TravelMode } from '../routes/index.js';
+import { GoogleApiStatus } from '../shared/index.js';
+import { DistanceMatrixMapper } from './distance-matrix.mapper.js';
+import type { DistanceMatrixResult } from './distance-matrix.types.js';
 
 const TRAVEL_MODE_MAP: Record<TravelMode, string> = {
   DRIVE: 'driving',

@@ -1,6 +1,6 @@
 import { mock } from 'vitest-mock-extended';
-import type { IsochroneService } from './isochrone.service';
-import type { IsochroneResult } from './isochrone.types';
+import type { IsochroneService } from './isochrone.service.js';
+import type { IsochroneResult } from './isochrone.types.js';
 
 export const mockIsochroneService = mock<IsochroneService>();
 

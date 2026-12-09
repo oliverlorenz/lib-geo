@@ -1,4 +1,4 @@
-import type { PlaceResult } from './places.types';
+import type { PlaceResult } from './places.types.js';
 
 type RawPlace = {
   id: string;

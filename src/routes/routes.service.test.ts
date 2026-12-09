@@ -2,8 +2,8 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { mock } from 'vitest-mock-extended';
 import type { MockProxy } from 'vitest-mock-extended';
 import type { AxiosInstance } from 'axios';
-import { RoutesService } from './routes.service';
-import type { Location, TravelMode } from './routes.types';
+import { RoutesService } from './routes.service.js';
+import type { Location, TravelMode } from './routes.types.js';
 
 const origin: Location = { address: 'Berlin, Germany' };
 const destination: Location = { address: 'Hamburg, Germany' };

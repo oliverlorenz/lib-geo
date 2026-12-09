@@ -1,4 +1,4 @@
-import type { Coordinates } from '../shared/index';
+import type { Coordinates } from '../shared/index.js';
 
 export type { Coordinates };
 

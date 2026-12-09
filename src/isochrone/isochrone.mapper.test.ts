@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { IsochroneMapper } from './isochrone.mapper';
+import { IsochroneMapper } from './isochrone.mapper.js';
 
 const rawFeature = (value: number) => ({
   type: 'Feature' as const,

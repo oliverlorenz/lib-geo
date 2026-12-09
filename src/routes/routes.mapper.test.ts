@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RoutesMapper } from './routes.mapper';
+import { RoutesMapper } from './routes.mapper.js';
 
 describe('RoutesMapper', () => {
   describe('fromApiResponse', () => {

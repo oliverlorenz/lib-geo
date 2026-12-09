@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GeocodingMapper } from './geocoding.mapper';
+import { GeocodingMapper } from './geocoding.mapper.js';
 
 const rawEntry = {
   formatted_address: 'Berlin, Germany',

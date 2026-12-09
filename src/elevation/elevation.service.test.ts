@@ -2,8 +2,8 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { mock } from 'vitest-mock-extended';
 import type { MockProxy } from 'vitest-mock-extended';
 import type { AxiosInstance } from 'axios';
-import { ElevationService } from './elevation.service';
-import type { Coordinates } from '../shared/index';
+import { ElevationService } from './elevation.service.js';
+import type { Coordinates } from '../shared/index.js';
 
 const berlin: Coordinates = { latitude: 52.52, longitude: 13.405 };
 

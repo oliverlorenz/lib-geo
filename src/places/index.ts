@@ -1,3 +1,3 @@
-export { PlacesMapper } from './places.mapper';
-export { PlacesService } from './places.service';
-export type { NearbySearchOptions, PlaceResult } from './places.types';
+export { PlacesMapper } from './places.mapper.js';
+export { PlacesService } from './places.service.js';
+export type { NearbySearchOptions, PlaceResult } from './places.types.js';

@@ -1,6 +1,6 @@
 import { mock } from 'vitest-mock-extended';
-import type { RoutesService } from './routes.service';
-import type { Coordinates, RouteResult } from './routes.types';
+import type { RoutesService } from './routes.service.js';
+import type { Coordinates, RouteResult } from './routes.types.js';
 
 export const mockRoutesService = mock<RoutesService>();
 
