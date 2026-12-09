@@ -1,4 +1,4 @@
-export { GeoCalculator } from './geo-calculator';
+export { GeoCalculator } from './geo-calculator.js';
 export type {
   BoundingBox,
   DmsCoordinate,
@@ -6,4 +6,4 @@ export type {
   Polygon,
   SunTimes,
   UtmCoordinate,
-} from './math.types';
+} from './math.types.js';

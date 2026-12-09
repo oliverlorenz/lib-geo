@@ -1,4 +1,4 @@
-import type { Coordinates } from '../shared/index';
+import type { Coordinates } from '../shared/index.js';
 import type {
   BoundingBox,
   DmsCoordinate,
@@ -6,7 +6,7 @@ import type {
   Polygon,
   SunTimes,
   UtmCoordinate,
-} from './math.types';
+} from './math.types.js';
 
 const EARTH_RADIUS_METERS = 6371000;
 const DEG_TO_RAD = Math.PI / 180;

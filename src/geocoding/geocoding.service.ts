@@ -1,8 +1,8 @@
 import axios from 'axios';
 import type { AxiosInstance } from 'axios';
-import { GoogleApiStatus } from '../shared/index';
-import { GeocodingMapper } from './geocoding.mapper';
-import type { Coordinates, GeocodingResult } from './geocoding.types';
+import { GoogleApiStatus } from '../shared/index.js';
+import { GeocodingMapper } from './geocoding.mapper.js';
+import type { Coordinates, GeocodingResult } from './geocoding.types.js';
 
 type RawGeocodingApiResponse = {
   status: string;

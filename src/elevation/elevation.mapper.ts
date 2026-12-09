@@ -1,4 +1,4 @@
-import type { ElevationPoint, ElevationProfile, ElevationStats } from './elevation.types';
+import type { ElevationPoint, ElevationProfile, ElevationStats } from './elevation.types.js';
 
 type RawElevationResult = {
   elevation: number;

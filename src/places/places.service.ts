@@ -1,8 +1,8 @@
 import axios from 'axios';
 import type { AxiosInstance } from 'axios';
-import type { Coordinates } from '../shared/index';
-import { PlacesMapper } from './places.mapper';
-import type { NearbySearchOptions, PlaceResult } from './places.types';
+import type { Coordinates } from '../shared/index.js';
+import { PlacesMapper } from './places.mapper.js';
+import type { NearbySearchOptions, PlaceResult } from './places.types.js';
 
 const FIELD_MASK =
   'places.id,places.displayName,places.formattedAddress,places.location,places.types,places.rating,places.userRatingCount';

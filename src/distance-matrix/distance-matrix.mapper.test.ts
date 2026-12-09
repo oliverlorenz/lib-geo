@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DistanceMatrixMapper } from './distance-matrix.mapper';
+import { DistanceMatrixMapper } from './distance-matrix.mapper.js';
 
 const okElement = {
   status: 'OK',

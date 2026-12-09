@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PlacesMapper } from './places.mapper';
+import { PlacesMapper } from './places.mapper.js';
 
 const rawPlace = (overrides?: object) => ({
   id: 'ChIJ_place123',

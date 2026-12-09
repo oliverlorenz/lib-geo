@@ -2,8 +2,8 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { mock } from 'vitest-mock-extended';
 import type { MockProxy } from 'vitest-mock-extended';
 import type { AxiosInstance } from 'axios';
-import { GeocodingService } from './geocoding.service';
-import type { Coordinates } from './geocoding.types';
+import { GeocodingService } from './geocoding.service.js';
+import type { Coordinates } from './geocoding.types.js';
 
 const rawEntry = {
   formatted_address: 'Berlin, Germany',

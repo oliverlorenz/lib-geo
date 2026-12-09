@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GoogleApiStatus } from './google-api-status';
+import { GoogleApiStatus } from './google-api-status.js';
 
 describe('GoogleApiStatus', () => {
   describe('assertSuccessful', () => {

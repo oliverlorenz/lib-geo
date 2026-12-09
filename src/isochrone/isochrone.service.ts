@@ -1,8 +1,8 @@
 import axios from 'axios';
 import type { AxiosInstance } from 'axios';
-import type { Coordinates } from '../shared/index';
-import { IsochroneMapper } from './isochrone.mapper';
-import type { IsochroneOptions, IsochroneProfile, IsochroneResult } from './isochrone.types';
+import type { Coordinates } from '../shared/index.js';
+import { IsochroneMapper } from './isochrone.mapper.js';
+import type { IsochroneOptions, IsochroneProfile, IsochroneResult } from './isochrone.types.js';
 
 type RawIsochroneApiResponse = {
   type: 'FeatureCollection';

@@ -1,6 +1,6 @@
 import { mock } from 'vitest-mock-extended';
-import type { ElevationService } from './elevation.service';
-import type { ElevationPoint, ElevationProfile, ElevationStats } from './elevation.types';
+import type { ElevationService } from './elevation.service.js';
+import type { ElevationPoint, ElevationProfile, ElevationStats } from './elevation.types.js';
 
 export const mockElevationService = mock<ElevationService>();
 

@@ -1,4 +1,4 @@
-import type { DistanceMatrixCell, DistanceMatrixResult } from './distance-matrix.types';
+import type { DistanceMatrixCell, DistanceMatrixResult } from './distance-matrix.types.js';
 
 type RawElement = {
   status: string;

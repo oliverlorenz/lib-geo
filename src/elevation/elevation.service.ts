@@ -1,9 +1,9 @@
 import axios from 'axios';
 import type { AxiosInstance } from 'axios';
-import type { Coordinates } from '../shared/index';
-import { GoogleApiStatus } from '../shared/index';
-import { ElevationMapper } from './elevation.mapper';
-import type { ElevationProfile } from './elevation.types';
+import type { Coordinates } from '../shared/index.js';
+import { GoogleApiStatus } from '../shared/index.js';
+import { ElevationMapper } from './elevation.mapper.js';
+import type { ElevationProfile } from './elevation.types.js';
 
 type RawElevationApiResponse = {
   status: string;

@@ -1,4 +1,4 @@
-import type { GeocodingResult } from './geocoding.types';
+import type { GeocodingResult } from './geocoding.types.js';
 
 type RawGeometry = {
   location: {

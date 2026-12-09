@@ -1,5 +1,5 @@
-import type { Coordinates } from '../shared/index';
-import type { IsochroneResult } from './isochrone.types';
+import type { Coordinates } from '../shared/index.js';
+import type { IsochroneResult } from './isochrone.types.js';
 
 type RawIsochroneFeature = {
   type: 'Feature';

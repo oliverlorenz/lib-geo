@@ -1,2 +1,2 @@
-export type { Coordinates } from './shared.types';
-export { GoogleApiStatus } from './google-api-status';
+export type { Coordinates } from './shared.types.js';
+export { GoogleApiStatus } from './google-api-status.js';

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ElevationMapper } from './elevation.mapper';
+import { ElevationMapper } from './elevation.mapper.js';
 
 const rawResult = (elevation: number) => ({
   elevation,

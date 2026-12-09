@@ -1,4 +1,4 @@
-import type { Location, RouteResult } from './routes.types';
+import type { Location, RouteResult } from './routes.types.js';
 
 type RawWaypoint =
   | { address: string }
