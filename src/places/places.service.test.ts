@@ -1,5 +1,6 @@
-import { mock } from 'jest-mock-extended';
-import type { MockProxy } from 'jest-mock-extended';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { mock } from 'vitest-mock-extended';
+import type { MockProxy } from 'vitest-mock-extended';
 import type { AxiosInstance } from 'axios';
 import { PlacesService } from './places.service';
 import type { Coordinates } from '../shared/index';
@@ -129,6 +130,12 @@ describe('PlacesService', () => {
       mockAxios.post.mockResolvedValue({ data: {} });
 
       await expect(service.searchNearbyOrFail(berlin, 500)).rejects.toThrow('No places found');
+    });
+  });
+
+  describe('createInstance', () => {
+    it('creates a PlacesService with its own axios instance', () => {
+      expect(PlacesService.createInstance('test-api-key')).toBeInstanceOf(PlacesService);
     });
   });
 });

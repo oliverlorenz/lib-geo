@@ -1,5 +1,6 @@
-import { mock } from 'jest-mock-extended';
-import type { MockProxy } from 'jest-mock-extended';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { mock } from 'vitest-mock-extended';
+import type { MockProxy } from 'vitest-mock-extended';
 import type { AxiosInstance } from 'axios';
 import { DistanceMatrixService } from './distance-matrix.service';
 import type { Location, TravelMode } from '../routes/index';
@@ -119,6 +120,14 @@ describe('DistanceMatrixService', () => {
 
       await expect(service.computeMatrix(origins, destinations, 'DRIVE')).rejects.toThrow(
         'Google Distance Matrix API returned status REQUEST_DENIED: The provided API key is invalid.',
+      );
+    });
+  });
+
+  describe('createInstance', () => {
+    it('creates a DistanceMatrixService with its own axios instance', () => {
+      expect(DistanceMatrixService.createInstance('test-api-key')).toBeInstanceOf(
+        DistanceMatrixService,
       );
     });
   });

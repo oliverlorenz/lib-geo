@@ -41,7 +41,6 @@ jobs:
               - 'tsconfig.json'
               - 'eslint.config.mjs'
               - 'vitest.config.ts'
-              - 'jest.config.js'
               - 'knip.json'
               - '.prettierrc'
               - 'package.json'

@@ -1,4 +1,4 @@
-import { mock } from 'jest-mock-extended';
+import { mock } from 'vitest-mock-extended';
 import type { GeocodingService } from './geocoding.service';
 import type { Coordinates, GeocodingResult } from './geocoding.types';
 

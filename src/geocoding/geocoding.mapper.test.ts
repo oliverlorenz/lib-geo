@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { GeocodingMapper } from './geocoding.mapper';
 
 const rawEntry = {

@@ -1,5 +1,6 @@
-import { mock } from 'jest-mock-extended';
-import type { MockProxy } from 'jest-mock-extended';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { mock } from 'vitest-mock-extended';
+import type { MockProxy } from 'vitest-mock-extended';
 import type { AxiosInstance } from 'axios';
 import { ElevationService } from './elevation.service';
 import type { Coordinates } from '../shared/index';
@@ -143,6 +144,12 @@ describe('ElevationService', () => {
       await expect(service.getElevationProfile([berlin])).rejects.toThrow(
         'Google Elevation API returned status INVALID_REQUEST',
       );
+    });
+  });
+
+  describe('createInstance', () => {
+    it('creates a ElevationService with its own axios instance', () => {
+      expect(ElevationService.createInstance('test-api-key')).toBeInstanceOf(ElevationService);
     });
   });
 });
