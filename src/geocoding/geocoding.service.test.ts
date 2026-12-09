@@ -123,4 +123,28 @@ describe('GeocodingService', () => {
       );
     });
   });
+
+  describe('API error status', () => {
+    it('geocode throws with status and error message when API denies the request', async () => {
+      mockAxios.get.mockResolvedValue({
+        data: {
+          status: 'REQUEST_DENIED',
+          error_message: 'The provided API key is invalid.',
+          results: [],
+        },
+      });
+
+      await expect(geocodingService.geocode('Berlin')).rejects.toThrow(
+        'Google Geocoding API returned status REQUEST_DENIED: The provided API key is invalid.',
+      );
+    });
+
+    it('reverseGeocode throws when API reports OVER_QUERY_LIMIT', async () => {
+      mockAxios.get.mockResolvedValue({ data: { status: 'OVER_QUERY_LIMIT', results: [] } });
+
+      await expect(
+        geocodingService.reverseGeocode({ latitude: 52.52, longitude: 13.405 }),
+      ).rejects.toThrow('Google Geocoding API returned status OVER_QUERY_LIMIT');
+    });
+  });
 });

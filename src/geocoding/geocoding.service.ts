@@ -1,10 +1,12 @@
 import axios from 'axios';
 import type { AxiosInstance } from 'axios';
+import { GoogleApiStatus } from '../shared/index';
 import { GeocodingMapper } from './geocoding.mapper';
 import type { Coordinates, GeocodingResult } from './geocoding.types';
 
 type RawGeocodingApiResponse = {
   status: string;
+  error_message?: string;
   results: Array<{
     formatted_address: string;
     geometry: { location: { lat: number; lng: number } };
@@ -26,6 +28,7 @@ export class GeocodingService {
       '/maps/api/geocode/json',
       { params: { address, key: this.apiKey } },
     );
+    GoogleApiStatus.assertSuccessful('Geocoding', response.data);
     return GeocodingMapper.fromApiResponse(response.data);
   }
 
@@ -47,6 +50,7 @@ export class GeocodingService {
         },
       },
     );
+    GoogleApiStatus.assertSuccessful('Geocoding', response.data);
     return GeocodingMapper.fromApiResponse(response.data);
   }
 

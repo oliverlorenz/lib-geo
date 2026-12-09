@@ -121,4 +121,28 @@ describe('ElevationService', () => {
       );
     });
   });
+
+  describe('API error status', () => {
+    it('getElevation throws with status and error message when API denies the request', async () => {
+      mockAxios.get.mockResolvedValue({
+        data: {
+          status: 'REQUEST_DENIED',
+          error_message: 'The provided API key is invalid.',
+          results: [],
+        },
+      });
+
+      await expect(service.getElevation(berlin)).rejects.toThrow(
+        'Google Elevation API returned status REQUEST_DENIED: The provided API key is invalid.',
+      );
+    });
+
+    it('getElevationProfile throws when API reports INVALID_REQUEST', async () => {
+      mockAxios.get.mockResolvedValue({ data: { status: 'INVALID_REQUEST', results: [] } });
+
+      await expect(service.getElevationProfile([berlin])).rejects.toThrow(
+        'Google Elevation API returned status INVALID_REQUEST',
+      );
+    });
+  });
 });

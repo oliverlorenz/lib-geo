@@ -1,6 +1,7 @@
 import axios from 'axios';
 import type { AxiosInstance } from 'axios';
 import type { Location, TravelMode } from '../routes/index';
+import { GoogleApiStatus } from '../shared/index';
 import { DistanceMatrixMapper } from './distance-matrix.mapper';
 import type { DistanceMatrixResult } from './distance-matrix.types';
 
@@ -14,6 +15,7 @@ const TRAVEL_MODE_MAP: Record<TravelMode, string> = {
 
 type RawDistanceMatrixResponse = {
   status: string;
+  error_message?: string;
   rows: Array<{
     elements: Array<{
       status: string;
@@ -59,6 +61,7 @@ export class DistanceMatrixService {
         },
       },
     );
+    GoogleApiStatus.assertSuccessful('Distance Matrix', response.data);
     return DistanceMatrixMapper.fromApiResponse(response.data);
   }
 

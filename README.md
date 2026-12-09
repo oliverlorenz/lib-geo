@@ -423,6 +423,18 @@ const coords = GeoCalculator.utmToDecimal({ zone: 33, band: 'U', easting: 391624
 // { latitude: 52.52, longitude: 13.405 }
 ```
 
+### Error handling
+
+Every service method comes in two variants:
+
+- The base method (e.g. `geocode()`) returns `undefined` when the API finds nothing (no route, `ZERO_RESULTS`, empty result list).
+- The `OrFail` variant (e.g. `geocodeOrFail()`) throws a descriptive `Error` instead of returning `undefined`.
+
+Both variants throw when the request itself fails:
+
+- HTTP errors (e.g. `403`, `429`, `5xx`) are thrown by axios.
+- The Geocoding, Elevation and Distance Matrix APIs report errors with HTTP 200 and a `status` field. Any status other than `OK` or `ZERO_RESULTS` (e.g. `REQUEST_DENIED` for an invalid key, `OVER_QUERY_LIMIT`) throws an `Error` like `Google Geocoding API returned status REQUEST_DENIED: The provided API key is invalid.`
+
 ### Dependency injection
 
 All services accept an `AxiosInstance` via constructor for full control (useful for testing or custom interceptors):
