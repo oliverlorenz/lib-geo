@@ -173,7 +173,7 @@ export class GeoCalculator {
   public static decimalToUtm(coordinates: Coordinates): UtmCoordinate {
     const { latitude, longitude } = coordinates;
     const latRad = latitude * DEG_TO_RAD;
-    const zone = Math.floor((longitude + 180) / 6) + 1;
+    const zone = GeoCalculator.getUtmZone(latitude, longitude);
     const band = GeoCalculator.getUtmBand(latitude);
     const lon0 = ((zone - 1) * 6 - 180 + 3) * DEG_TO_RAD;
 
@@ -316,6 +316,19 @@ export class GeoCalculator {
     }
     area /= 2;
     return { latitude: cy / (6 * area), longitude: cx / (6 * area) };
+  }
+
+  private static getUtmZone(latitude: number, longitude: number): number {
+    if (latitude >= 56 && latitude < 64 && longitude >= 3 && longitude < 12) {
+      return 32;
+    }
+    if (latitude >= 72 && latitude < 84 && longitude >= 0 && longitude < 42) {
+      if (longitude < 9) return 31;
+      if (longitude < 21) return 33;
+      if (longitude < 33) return 35;
+      return 37;
+    }
+    return Math.min(Math.floor((longitude + 180) / 6) + 1, 60);
   }
 
   private static getUtmBand(latitude: number): string {
