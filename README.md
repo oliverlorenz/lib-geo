@@ -9,7 +9,7 @@ TypeScript library for geo utilities: routing, geocoding, straight-line math, di
 In the [Google Cloud Console](https://console.cloud.google.com/apis/library), enable the following APIs for your project:
 
 | API | Used by | Billed per |
-|-----|---------|------------|
+| --- | --- | --- |
 | **Routes API** | `RoutesService.computeRoute()` | Route computed |
 | **Geocoding API** | `GeocodingService.geocode()` / `.reverseGeocode()` | Request |
 | **Distance Matrix API** | `DistanceMatrixService.computeMatrix()` | Element (origins × destinations) |
@@ -19,7 +19,7 @@ In the [Google Cloud Console](https://console.cloud.google.com/apis/library), en
 **OpenRouteService** (free, no billing required):
 
 | API | Used by | Free limit |
-|-----|---------|------------|
+| --- | --- | --- |
 | **Isochrones API** | `IsochroneService.getIsochrone()` / `.getIsochrones()` | 2000 requests/day |
 
 Get a free API key at [openrouteservice.org](https://openrouteservice.org/dev/#/signup). No credit card required.
