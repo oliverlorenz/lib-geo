@@ -1,8 +1,7 @@
 import type { Location, RouteResult } from './routes.types.js';
 
 type RawWaypoint =
-  | { address: string }
-  | { location: { latLng: { latitude: number; longitude: number } } };
+  { address: string } | { location: { latLng: { latitude: number; longitude: number } } };
 
 type RawRoute = {
   distanceMeters: number;
