@@ -1,6 +1,6 @@
 {
   "name": "@oliverlorenz/lib-geo",
-  "version": "1.0.0",
+  "version": "0.0.0-semantically-released",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
@@ -11,8 +11,7 @@
   },
   "files": [
     "dist/",
-    "README.md",
-    "CHANGELOG.md"
+    "README.md"
   ],
   "scripts": {
     "build": "npm run clean && tsc",
@@ -63,8 +62,6 @@
     "@arethetypeswrong/cli": "^0.18.3",
     "@eslint/eslintrc": "^3.3.5",
     "@eslint/js": "^10.0.1",
-    "@semantic-release/changelog": "^6.0.3",
-    "@semantic-release/git": "^10.0.1",
     "@types/jest": "^30.0.0",
     "@types/node": "^25.9.1",
     "@typescript-eslint/eslint-plugin": "^8.59.4",
