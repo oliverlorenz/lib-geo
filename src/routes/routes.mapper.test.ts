@@ -16,6 +16,12 @@ describe('RoutesMapper', () => {
       expect(result).toBeUndefined();
     });
 
+    it('returns undefined when the response has no routes property (no route found)', () => {
+      const result = RoutesMapper.fromApiResponse({});
+
+      expect(result).toBeUndefined();
+    });
+
     it('parses duration string with trailing s to seconds integer', () => {
       const result = RoutesMapper.fromApiResponse({
         routes: [{ distanceMeters: 0, duration: '7200s' }],

@@ -38,7 +38,7 @@ export class RoutesService {
     travelMode: TravelMode,
   ): Promise<RouteResult | undefined> {
     const response = await this.axiosInstance.post<{
-      routes: Array<{ distanceMeters: number; duration: string }>;
+      routes?: Array<{ distanceMeters: number; duration: string }>;
     }>(
       '/directions/v2:computeRoutes',
       {

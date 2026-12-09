@@ -10,12 +10,12 @@ type RawRoute = {
 };
 
 type RawRoutesApiResponse = {
-  routes: RawRoute[];
+  routes?: RawRoute[];
 };
 
 export class RoutesMapper {
   public static fromApiResponse(response: RawRoutesApiResponse): RouteResult | undefined {
-    const [route] = response.routes;
+    const [route] = response.routes ?? [];
     if (route === undefined) {
       return undefined;
     }

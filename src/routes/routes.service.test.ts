@@ -36,6 +36,14 @@ describe('RoutesService', () => {
       expect(result).toBeUndefined();
     });
 
+    it('returns undefined when API returns an empty object because no route exists', async () => {
+      mockAxios.post.mockResolvedValue({ data: {} });
+
+      const result = await routesService.computeRoute(origin, destination, travelMode);
+
+      expect(result).toBeUndefined();
+    });
+
     it('sends request with correct headers and body', async () => {
       mockAxios.post.mockResolvedValue({
         data: { routes: [{ distanceMeters: 1000, duration: '60s' }] },
@@ -104,6 +112,14 @@ describe('RoutesService', () => {
 
     it('throws when API returns empty routes array', async () => {
       mockAxios.post.mockResolvedValue({ data: { routes: [] } });
+
+      await expect(
+        routesService.computeRouteOrFail(origin, destination, travelMode),
+      ).rejects.toThrow('Failed to compute route: no route returned by API');
+    });
+
+    it('throws a descriptive error when API returns an empty object', async () => {
+      mockAxios.post.mockResolvedValue({ data: {} });
 
       await expect(
         routesService.computeRouteOrFail(origin, destination, travelMode),
