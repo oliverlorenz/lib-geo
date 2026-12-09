@@ -1,4 +1,4 @@
-import { mock } from 'jest-mock-extended';
+import { mock } from 'vitest-mock-extended';
 import type { DistanceMatrixService } from './distance-matrix.service';
 import type { DistanceMatrixCell, DistanceMatrixResult } from './distance-matrix.types';
 

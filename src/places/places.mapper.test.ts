@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { PlacesMapper } from './places.mapper';
 
 const rawPlace = (overrides?: object) => ({

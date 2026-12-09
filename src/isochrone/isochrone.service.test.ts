@@ -1,5 +1,6 @@
-import { mock } from 'jest-mock-extended';
-import type { MockProxy } from 'jest-mock-extended';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { mock } from 'vitest-mock-extended';
+import type { MockProxy } from 'vitest-mock-extended';
 import type { AxiosInstance } from 'axios';
 import { IsochroneService } from './isochrone.service';
 import type { Coordinates } from '../shared/index';
@@ -138,6 +139,14 @@ describe('IsochroneService', () => {
   });
 
   describe('getIsochroneOrFail', () => {
+    it('returns the isochrone when API returns a feature', async () => {
+      mockAxios.post.mockResolvedValue(rawResponse(900));
+
+      const result = await service.getIsochroneOrFail(berlin, 900, 'foot-walking');
+
+      expect(result.rangeValue).toBe(900);
+    });
+
     it('throws when result is undefined', async () => {
       mockAxios.post.mockResolvedValue({ data: { type: 'FeatureCollection', features: [] } });
 
@@ -148,12 +157,26 @@ describe('IsochroneService', () => {
   });
 
   describe('getIsochronesOrFail', () => {
+    it('returns all isochrones when API returns features', async () => {
+      mockAxios.post.mockResolvedValue(rawResponse(900, 1800));
+
+      const result = await service.getIsochronesOrFail(berlin, [900, 1800], 'foot-walking');
+
+      expect(result.map((isochrone) => isochrone.rangeValue)).toEqual([900, 1800]);
+    });
+
     it('throws when result is undefined', async () => {
       mockAxios.post.mockResolvedValue({ data: { type: 'FeatureCollection', features: [] } });
 
       await expect(service.getIsochronesOrFail(berlin, [900], 'foot-walking')).rejects.toThrow(
         'No isochrones returned',
       );
+    });
+  });
+
+  describe('createInstance', () => {
+    it('creates a IsochroneService with its own axios instance', () => {
+      expect(IsochroneService.createInstance('test-api-key')).toBeInstanceOf(IsochroneService);
     });
   });
 });

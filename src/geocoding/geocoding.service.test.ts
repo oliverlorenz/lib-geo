@@ -1,5 +1,6 @@
-import { mock } from 'jest-mock-extended';
-import type { MockProxy } from 'jest-mock-extended';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { mock } from 'vitest-mock-extended';
+import type { MockProxy } from 'vitest-mock-extended';
 import type { AxiosInstance } from 'axios';
 import { GeocodingService } from './geocoding.service';
 import type { Coordinates } from './geocoding.types';
@@ -145,6 +146,12 @@ describe('GeocodingService', () => {
       await expect(
         geocodingService.reverseGeocode({ latitude: 52.52, longitude: 13.405 }),
       ).rejects.toThrow('Google Geocoding API returned status OVER_QUERY_LIMIT');
+    });
+  });
+
+  describe('createInstance', () => {
+    it('creates a GeocodingService with its own axios instance', () => {
+      expect(GeocodingService.createInstance('test-api-key')).toBeInstanceOf(GeocodingService);
     });
   });
 });

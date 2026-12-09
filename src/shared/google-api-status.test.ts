@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { GoogleApiStatus } from './google-api-status';
 
 describe('GoogleApiStatus', () => {

@@ -1,5 +1,6 @@
-import { mock } from 'jest-mock-extended';
-import type { MockProxy } from 'jest-mock-extended';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { mock } from 'vitest-mock-extended';
+import type { MockProxy } from 'vitest-mock-extended';
 import type { AxiosInstance } from 'axios';
 import { RoutesService } from './routes.service';
 import type { Location, TravelMode } from './routes.types';
@@ -124,6 +125,12 @@ describe('RoutesService', () => {
       await expect(
         routesService.computeRouteOrFail(origin, destination, travelMode),
       ).rejects.toThrow('Failed to compute route: no route returned by API');
+    });
+  });
+
+  describe('createInstance', () => {
+    it('creates a RoutesService with its own axios instance', () => {
+      expect(RoutesService.createInstance('test-api-key')).toBeInstanceOf(RoutesService);
     });
   });
 });

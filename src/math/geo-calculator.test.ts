@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { GeoCalculator } from './geo-calculator';
 
 const berlin = { latitude: 52.520008, longitude: 13.404954 };
