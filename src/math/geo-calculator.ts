@@ -105,7 +105,7 @@ export class GeoCalculator {
     return dms.direction === 'S' || dms.direction === 'W' ? -decimal : decimal;
   }
 
-  public static computeSunTimes(coordinates: Coordinates, date: Date): SunTimes {
+  public static computeSunTimes(coordinates: Coordinates, date: Date): SunTimes | undefined {
     const { latitude, longitude } = coordinates;
 
     const startOfYear = Date.UTC(date.getUTCFullYear(), 0, 0);
@@ -126,7 +126,10 @@ export class GeoCalculator {
     // Hour angle at sunrise/sunset
     const latRad = latitude * DEG_TO_RAD;
     const cosH = -Math.tan(latRad) * Math.tan(declination);
-    const H = Math.acos(Math.max(-1, Math.min(1, cosH))) * RAD_TO_DEG;
+    if (cosH > 1 || cosH < -1) {
+      return undefined;
+    }
+    const H = Math.acos(cosH) * RAD_TO_DEG;
 
     const sunriseUtc = solarNoonUtc - H / 15;
     const sunsetUtc = solarNoonUtc + H / 15;
@@ -140,6 +143,16 @@ export class GeoCalculator {
       sunrise: utcHoursToDate(sunriseUtc),
       sunset: utcHoursToDate(sunsetUtc),
     };
+  }
+
+  public static computeSunTimesOrFail(coordinates: Coordinates, date: Date): SunTimes {
+    const result = GeoCalculator.computeSunTimes(coordinates, date);
+    if (result === undefined) {
+      throw new Error(
+        `Failed to compute sun times: the sun does not rise or set at ${coordinates.latitude},${coordinates.longitude} on ${date.toISOString().slice(0, 10)} (polar night or midnight sun)`,
+      );
+    }
+    return result;
   }
 
   public static computeSlope(horizontalMeters: number, elevationDeltaMeters: number): number {
