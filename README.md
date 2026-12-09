@@ -372,9 +372,13 @@ GeoCalculator.decimalToDms(52.52, 'lat');   // { degrees: 52, minutes: 31, secon
 GeoCalculator.dmsToDecimal({ degrees: 52, minutes: 31, seconds: 12, direction: 'N' }); // 52.52
 
 // Sunrise and sunset times for a coordinate and date (±30 min accuracy)
-const { sunrise, sunset } = GeoCalculator.computeSunTimes(berlin, new Date('2024-06-21'));
-console.log(sunrise.toISOString()); // ~2024-06-21T02:43:00Z
-console.log(sunset.toISOString());  // ~2024-06-21T19:09:00Z
+const sunTimes = GeoCalculator.computeSunTimes(berlin, new Date('2024-06-21'));
+console.log(sunTimes?.sunrise.toISOString()); // ~2024-06-21T02:43:00Z
+console.log(sunTimes?.sunset.toISOString());  // ~2024-06-21T19:09:00Z
+
+// undefined during polar night or midnight sun; the OrFail variant throws instead
+GeoCalculator.computeSunTimes({ latitude: 69.65, longitude: 18.96 }, new Date('2024-12-21')); // undefined
+const { sunrise, sunset } = GeoCalculator.computeSunTimesOrFail(berlin, new Date('2024-06-21'));
 ```
 
 #### Polygon operations

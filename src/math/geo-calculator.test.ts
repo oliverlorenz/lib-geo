@@ -165,13 +165,13 @@ describe('GeoCalculator', () => {
   describe('computeSunTimes', () => {
     it('returns sunrise before sunset', () => {
       const date = new Date('2024-06-21T00:00:00Z');
-      const { sunrise, sunset } = GeoCalculator.computeSunTimes(berlin, date);
+      const { sunrise, sunset } = GeoCalculator.computeSunTimesOrFail(berlin, date);
       expect(sunrise.getTime()).toBeLessThan(sunset.getTime());
     });
 
     it('returns plausible sunrise and sunset for Berlin on summer solstice (±30 min)', () => {
       const date = new Date('2024-06-21T00:00:00Z');
-      const { sunrise, sunset } = GeoCalculator.computeSunTimes(berlin, date);
+      const { sunrise, sunset } = GeoCalculator.computeSunTimesOrFail(berlin, date);
 
       // Berlin ~02:43 UTC sunrise, ~19:09 UTC sunset on June 21
       const sunriseHour = sunrise.getUTCHours() + sunrise.getUTCMinutes() / 60;
@@ -184,7 +184,7 @@ describe('GeoCalculator', () => {
 
     it('returns plausible sunrise and sunset for Lisbon on winter solstice (±30 min)', () => {
       const date = new Date('2024-12-21T00:00:00Z');
-      const { sunrise, sunset } = GeoCalculator.computeSunTimes(lisbon, date);
+      const { sunrise, sunset } = GeoCalculator.computeSunTimesOrFail(lisbon, date);
 
       // Lisbon ~07:53 UTC sunrise, ~17:00 UTC sunset on Dec 21
       const sunriseHour = sunrise.getUTCHours() + sunrise.getUTCMinutes() / 60;
@@ -193,6 +193,47 @@ describe('GeoCalculator', () => {
       expect(sunriseHour).toBeLessThan(8.3);
       expect(sunsetHour).toBeGreaterThan(16.5);
       expect(sunsetHour).toBeLessThan(17.5);
+    });
+  });
+
+  describe('computeSunTimes in polar regions', () => {
+    const tromso = { latitude: 69.65, longitude: 18.96 };
+
+    it('returns undefined during polar night', () => {
+      const result = GeoCalculator.computeSunTimes(tromso, new Date('2024-12-21T00:00:00Z'));
+
+      expect(result).toBeUndefined();
+    });
+
+    it('returns undefined during midnight sun', () => {
+      const result = GeoCalculator.computeSunTimes(tromso, new Date('2024-06-21T00:00:00Z'));
+
+      expect(result).toBeUndefined();
+    });
+
+    it('returns sun times outside the polar season', () => {
+      const result = GeoCalculator.computeSunTimes(tromso, new Date('2024-03-20T00:00:00Z'));
+
+      expect(result).toBeDefined();
+    });
+  });
+
+  describe('computeSunTimesOrFail', () => {
+    it('returns sun times when the sun rises and sets', () => {
+      const result = GeoCalculator.computeSunTimesOrFail(berlin, new Date('2024-06-21T00:00:00Z'));
+
+      expect(result.sunrise.getTime()).toBeLessThan(result.sunset.getTime());
+    });
+
+    it('throws a descriptive error during polar night', () => {
+      expect(() =>
+        GeoCalculator.computeSunTimesOrFail(
+          { latitude: 69.65, longitude: 18.96 },
+          new Date('2024-12-21T00:00:00Z'),
+        ),
+      ).toThrow(
+        'Failed to compute sun times: the sun does not rise or set at 69.65,18.96 on 2024-12-21',
+      );
     });
   });
 
